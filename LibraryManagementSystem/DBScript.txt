@@ -1,0 +1,17 @@
+﻿Create database BookLibDB
+go
+use BookLibDB
+go
+CREATE TABLE Books (
+    Id INT IDENTITY PRIMARY KEY,
+    Title NVARCHAR(100),
+    Author NVARCHAR(100),
+    IsIssued BIT DEFAULT 0
+);
+CREATE TABLE BookIssues (
+    Id INT IDENTITY PRIMARY KEY,
+    BookId INT,
+    IssuedDate DATETIME,
+    ReturnedDate DATETIME NULL,
+    FOREIGN KEY (BookId) REFERENCES Books(Id)
+);

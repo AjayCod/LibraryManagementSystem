@@ -1,0 +1,11 @@
+﻿@model LibraryManagementSystem.Models.Book
+
+<h3>Edit Book</h3>
+
+<form method="post">
+    <input asp-for="Id" type="hidden" />
+    <input asp-for="Title" class="form-control" />
+    <input asp-for="Author" class="form-control mt-2" />
+
+    <button class="btn btn-info mt-3">Update</button>
+</form>

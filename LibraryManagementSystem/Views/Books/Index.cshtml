@@ -1,0 +1,42 @@
+﻿@model List<LibraryManagementSystem.Models.Book>
+@{
+    ViewData["Title"] = "Books";
+}
+
+<h3>Books</h3>
+
+<form method="get">
+    <input name="search" class="form-control" placeholder="Search books..." />
+</form>
+
+<a href="/Books/Create" class="btn btn-primary mt-2">Add Book</a>
+
+<table class="table table-bordered mt-3">
+    <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Issued</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var b in Model)
+    {
+        <tr>
+            <td>@b.Title</td>
+            <td>@b.Author</td>
+            <td>@((b.IsIssued??false) ? "Yes" : "No")</td>
+            <td>
+                <a href="/Books/Edit/@b.Id">Edit</a> |
+                <a href="/Books/Delete/@b.Id">Delete</a> |
+                @if (!(b.IsIssued??false))
+                {
+                    <a href="/Books/Issue/@b.Id">Issue</a>
+                }
+                else
+                {
+                    <a href="/Books/Return/@b.Id">Return</a>
+                }
+            </td>
+        </tr>
+    }
+</table>

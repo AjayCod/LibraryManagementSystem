@@ -1,0 +1,10 @@
+﻿@model LibraryManagementSystem.Models.Book
+
+<h3>Delete Book</h3>
+
+<p>Are you sure you want to delete <strong>@Model.Title</strong> ?</p>
+
+<form method="post" asp-action="DeleteConfirmed">
+    <input type="hidden" asp-for="Id" />
+    <button class="btn btn-danger">Delete</button>
+</form>
